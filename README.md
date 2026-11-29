@@ -9,7 +9,8 @@ A complete mirror of the Tern Plugin SDK documentation, in English and Simplifie
 ```
 docs/en/            英文文档（源站 85 页 Markdown，保留原目录结构）
 docs/zh/            简体中文译文（与 docs/en 页面一一对应）
-docs/public/figures 文档截图（源站 figures，双语共用）
+docs/figures/       文档截图（源站 372 张，双语共用，构建期打包为带哈希资源）
+docs/public/        直接拷贝到站点根路径的静态文件（favicon）
 docs/.vitepress/    VitePress 站点配置、主题与页面顺序（pages.json）
 scripts/check-docs.mjs  双语一致性检查（页面数/标题/代码块/链接）
 .github/workflows/docs.yml  Pages 构建与发布工作流
