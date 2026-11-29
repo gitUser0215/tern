@@ -44,7 +44,7 @@ function buildSidebar(locale: 'en' | 'zh') {
 }
 
 const enTheme = {
-  logo: '/tern/favicon.svg',
+  logo: '/favicon.svg',
   nav: [
     { text: 'Overview', link: '/' },
     { text: 'Guides', link: '/guides/getting-started' },
@@ -63,7 +63,7 @@ const enTheme = {
 }
 
 const zhTheme = {
-  logo: '/tern/favicon.svg',
+  logo: '/favicon.svg',
   nav: [
     { text: '总览', link: '/zh/' },
     { text: '指南', link: '/zh/guides/getting-started' },
@@ -91,7 +91,7 @@ export default defineConfig({
   cleanUrls: false,
   rewrites: { 'en/:rest*': ':rest*' },
   head: [
-    ['link', { rel: 'icon', href: '/tern/favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     ['meta', { name: 'theme-color', content: '#08090d' }],
   ],
   locales: {
