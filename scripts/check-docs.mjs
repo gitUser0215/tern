@@ -59,6 +59,23 @@ const zhCount = fs.existsSync(path.join(DOCS, 'zh'))
   : 0
 
 console.log(`pages: en=${enCount} zh=${zhCount} (expected ${PAGES.length} each)`)
+
+// VitePress rewrites the theme logo with `base` but leaves `head` entries untouched:
+// a root-absolute href there points at the domain root, which 404s on a project page.
+const configFile = path.join(DOCS, '.vitepress', 'config.mts')
+if (fs.existsSync(configFile)) {
+  const cfg = fs.readFileSync(configFile, 'utf8')
+  const base = (cfg.match(/const BASE = '([^']+)'/) || cfg.match(/base:\s*'([^']+)'/) || [])[1]
+  const headBlock = cfg.match(/head:\s*\[([\s\S]*?)\n\s*\],/)
+  if (base && headBlock) {
+    for (const m of headBlock[1].matchAll(/href:\s*'([^']+)'/g)) {
+      const href = m[1]
+      if (href.startsWith('/') && !href.startsWith(base)) {
+        problems.push(`docs/.vitepress/config.mts: head href "${href}" lacks the base "${base}" prefix (404 on the published site)`)
+      }
+    }
+  }
+}
 if (enCount !== PAGES.length) problems.push(`docs/en has ${enCount} pages, expected ${PAGES.length}`)
 if (zhCount !== PAGES.length) problems.push(`docs/zh has ${zhCount} pages, expected ${PAGES.length}`)
 
