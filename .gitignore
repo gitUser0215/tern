@@ -1,0 +1,13 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# VitePress build output and caches
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Agent / platform runtime files (not part of the repo)
+.skills/
+.project-info/
+.git-askpass.sh
+.grape-workspace.json
