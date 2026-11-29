@@ -7,6 +7,9 @@ import { escapeMustache, rawHtmlSanitizer } from './sanitize.mts'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const DOCS = path.resolve(here, '..')
 
+/** Project-page base on GitHub Pages (https://gitUser0215.github.io/tern/). */
+const BASE = '/tern/'
+
 /** Page order mirrors the upstream sidebar (docs.stencil.io/tern). */
 const PAGES: string[] = JSON.parse(fs.readFileSync(path.join(here, 'pages.json'), 'utf8'))
 
@@ -85,13 +88,15 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Tern Plugin SDK',
   description: 'Documentation for the Tern Plugin SDK — Luau plugins, Surface Protocol and SDK reference.',
-  base: '/tern/',
+  base: BASE,
   srcDir: '.',
   srcExclude: ['issue-1/**'],
   cleanUrls: false,
   rewrites: { 'en/:rest*': ':rest*' },
   head: [
-    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+    // `head` entries are not base-rewritten by VitePress: prefix BASE by hand so the
+    // favicon resolves under the project-page path instead of the domain root.
+    ['link', { rel: 'icon', href: `${BASE}favicon.svg`, type: 'image/svg+xml' }],
     ['meta', { name: 'theme-color', content: '#08090d' }],
   ],
   locales: {
