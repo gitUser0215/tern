@@ -1,0 +1,16 @@
+{
+  "name": "tern-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual (English / Simplified Chinese) documentation site for the Tern Plugin SDK",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:check": "node scripts/check-docs.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
